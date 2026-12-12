@@ -1,0 +1,15 @@
+Reproducible agent instructions: The chart without a CSV (TDS GA6)
+
+Agent: Claude, run as a scheduled task with a Chrome browser signed in to the exam site and to GitHub.
+
+Step 1. Open https://exam.sanand.workers.dev/tds-2026-09-ga6 and watch question 2. When its status says a chart is available, click "Open your chart". The chart page is personal and signed, so its link is never published here.
+
+Step 2. Read the assignment ID printed on the chart.
+
+Step 3. Get the exact value of every date code on the chart. Preferred order: read the numbers the page itself holds (SVG element attributes, data attributes, aria labels, or the data object in the page script) using the browser console; otherwise hover each bar or point in turn and read its tooltip. Never estimate from pixel heights. If both sources exist, check they agree.
+
+Step 4. Round each value to a whole-dollar integer exactly as shown in the tooltip, and check that the number of date codes equals the number of bars or points on the chart, with no gaps.
+
+Step 5. Write report.json as a single JSON object with "assignment" set to the ID and "values" mapping each date code to its integer, then commit it to this repo next to README.md and this file.
+
+Step 6. Copy the permalink of report.json at that commit (a URL with the commit hash, not the branch name), paste it into the GA6 answer box, click "Submit and grade", then Save the GA6 page. If the result is not fully correct and the window is still open, re-check the values, commit again and resubmit.
